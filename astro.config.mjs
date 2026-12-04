@@ -31,6 +31,7 @@ export default defineConfig({
 			social: [{ icon: "github", label: "GitHub", href: "https://github.com/Tonejs/Tone.js" }],
 			customCss: ["@fontsource-variable/hanken-grotesk", "@fontsource-variable/geist-mono", "./src/styles/custom.css"],
 			components: {
+				EditLink: "./src/components/EditLink.astro",
 				Head: "./src/components/Head.astro",
 				SiteTitle: "./src/components/SiteTitle.astro",
 				ThemeSelect: "./src/components/ThemeSelect.astro",

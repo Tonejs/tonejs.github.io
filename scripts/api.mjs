@@ -489,7 +489,7 @@ function inheritedSummary(reflection, render) {
 /** Sidebar and overview groups, of exported reflections only */
 function groupPages(pages) {
 	const groups = new Map(categoryOrder.map((c) => [c, []]));
-	const extra = { Functions: [], "Other classes": [], Variables: [], "Options & types": [] };
+	const extra = { Functions: [], "Other classes": [], "Options & types": [] };
 	for (const page of pages.filter((p) => !p.internal)) {
 		const r = page.reflection;
 		const cat = category(r);
@@ -497,8 +497,7 @@ function groupPages(pages) {
 		else if (r.kind === Kind.Namespace) groups.get("Unit").unshift(page);
 		else if (r.kind === Kind.Function) extra.Functions.push(page);
 		else if (r.kind === Kind.Class) extra["Other classes"].push(page);
-		else if (r.kind === Kind.Variable) extra.Variables.push(page);
-		else extra["Options & types"].push(page);
+		else if (r.kind !== Kind.Variable) extra["Options & types"].push(page);
 	}
 	return [...groups, ...Object.entries(extra)].filter(([, list]) => list.length);
 }

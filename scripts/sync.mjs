@@ -151,6 +151,9 @@ async function main() {
 		if (!local) checkout(channel.branch, source, values.offline);
 
 		const pkg = JSON.parse(readFileSync(join(source, "package.json"), "utf8"));
+		if (!local && pkg.scripts?.write_version) {
+			run("npm", ["run", "write_version"], { cwd: source });
+		}
 		const version = local ? pkg.version : run("npm", ["view", `tone@${channel.distTag}`, "version"]);
 		const meta = { version, branch: channel.branch, commit: run("git", ["-C", source, "rev-parse", "HEAD"]) };
 		mkdirSync(dirname(out.json), { recursive: true });
